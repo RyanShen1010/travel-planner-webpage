@@ -474,6 +474,91 @@
             opacity: 0.5;
         }
         
+        /* 截图展示样式 */
+        .screenshots-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid #e3f2fd;
+        }
+        
+        .screenshots-section h3 {
+            color: #660099;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: none;
+            padding-left: 0;
+        }
+        
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .screenshot-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e3f2fd;
+        }
+        
+        .screenshot-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(102, 0, 153, 0.2);
+            border-color: #660099;
+        }
+        
+        .screenshot-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f0f7ff 0%, #fff7ea 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9em;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screenshot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .screenshot-card:hover .screenshot-image img {
+            transform: scale(1.05);
+        }
+        
+        .screenshot-content {
+            padding: 20px;
+        }
+        
+        .screenshot-title {
+            color: #660099;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        
+        .screenshot-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            text-align: left;
+        }
+        
         /* 技术亮点样式 */
         .tech-highlight {
             background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
@@ -624,6 +709,15 @@
             .code-block, .code-sample {
                 padding: 15px;
                 font-size: 0.85em;
+            }
+            
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .screenshot-image {
+                height: 200px;
             }
         }
         
@@ -795,7 +889,7 @@
                 <h3>Multi-Agent Collaboration</h3>
                 <div class="diagram-placeholder">
                     <!-- 插入多代理工作流程图 -->
-                    <img src="multi.png" alt="Multi-Agent Workflow Diagram" style="max-width: 100%; height: auto; border-radius: 5px;">
+                    <img src="multi-agent.png" alt="Multi-Agent Workflow Diagram" style="max-width: 100%; height: auto; border-radius: 5px;">
                 </div>
                 <div class="diagram-caption">
                     Figure 2: Orchestrated collaboration of 7 specialized agents and memory management
@@ -1218,6 +1312,51 @@ PREFERENCE_MAPPING = {
                         Your browser does not support the video tag.
                     </video>
                     -->
+                </div>
+            </div>
+            
+            <!-- 截图展示区域 -->
+            <div class="screenshots-section">
+                <h3>Key Screenshots</h3>
+                <div class="screenshots-grid">
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">
+                            <!-- 替换为你的第一张截图路径 -->
+                            <img src="resultt0.png" alt="Feature Screenshot 1" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color: #999;\'>Screenshot 1<br>请替换为实际图片路径</span>';">
+                        </div>
+                        <div class="screenshot-content">
+                            <div class="screenshot-title">🎯 Multi-Modal Input</div>
+                            <div class="screenshot-description">
+                                Users can input preferences through text, tags, and image uploads. The system intelligently extracts travel style preferences from uploaded images using our custom CLIP model.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">
+                            <!-- 替换为你的第二张截图路径 -->
+                            <img src="resultt1.png" alt="Feature Screenshot 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color: #999;\'>Screenshot 2<br>请替换为实际图片路径</span>';">
+                        </div>
+                        <div class="screenshot-content">
+                            <div class="screenshot-title">🗺️ Interactive Map</div>
+                            <div class="screenshot-description">
+                                Real-time visualization of the generated itinerary on Amap with route plotting, tips, hotels, and optimal travel paths between locations.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot-card">
+                        <div class="screenshot-image">
+                            <!-- 替换为你的第三张截图路径 -->
+                            <img src="resultt3.png" alt="Feature Screenshot 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color: #999;\'>Screenshot 3<br>请替换为实际图片路径</span>';">
+                        </div>
+                        <div class="screenshot-content">
+                            <div class="screenshot-title">📋 Detailed Itinerary</div>
+                            <div class="screenshot-description">
+                                Comprehensive daily itinerary with attractions, meals, hotels, all generated by the multi-agent system.
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
